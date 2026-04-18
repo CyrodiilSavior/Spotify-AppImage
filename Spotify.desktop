@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Spotify
+Comment=Spotify Web Player
+Exec=AppRun
+Icon=spotify
+Type=Application
+Categories=AudioVideo;Audio;Music;
+Terminal=false
+StartupNotify=true
+StartupWMClass=chrome-open.spotify.com__-Default
+SingleMainWindow=true

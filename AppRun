@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+CHROME_BIN="${CHROME_BIN:-chromium-browser}"
+
+if ! command -v "$CHROME_BIN" >/dev/null 2>&1; then
+  if command -v chromium >/dev/null 2>&1; then
+    CHROME_BIN="chromium"
+  elif command -v google-chrome >/dev/null 2>&1; then
+    CHROME_BIN="google-chrome"
+  else
+    echo "Could not find chromium-browser, chromium, or google-chrome in PATH." >&2
+    exit 1
+  fi
+fi
+
+PROFILE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/spotify-pwa"
+
+exec "$CHROME_BIN" \
+  --user-data-dir="$PROFILE_DIR" \
+  --app="https://open.spotify.com" \
+  --class="Spotify" \
+  --name="Spotify" \
+  --window-size=1500,1000 \
+  --no-first-run \
+  --no-default-browser-check \
+  "$@"
